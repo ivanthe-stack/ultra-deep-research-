@@ -19,7 +19,7 @@ class ResultAggregator:
     
     def aggregate_results(self, results: List[SearchResult]) -> Tuple[List[SearchResult], Dict[str, Any]]:
         """Aggregate and process search results."""
-        console.print("📊 Aggregating and processing search results...")
+        console.print("Aggregating and processing search results...")
         
         # Update stats
         self.stats.total_queries = len(results)
@@ -49,7 +49,7 @@ class ResultAggregator:
         # Update high-quality results count
         self.stats.high_quality_results = len(ranked_results)
         
-        console.print(f"✅ Aggregation complete: {len(ranked_results)} high-quality results")
+        console.print(f"Aggregation complete: {len(ranked_results)} high-quality results")
         return ranked_results, statistics
     
     def _filter_quality(self, results: List[SearchResult]) -> List[SearchResult]:

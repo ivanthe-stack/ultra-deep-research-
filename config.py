@@ -27,19 +27,19 @@ class Config:
     def validate(self) -> bool:
         """Validate configuration settings."""
         if not self.openrouter_api_key:
-            print("❌ OPENROUTER_API_KEY is required!")
+            print("OPENROUTER_API_KEY is required!")
             return False
         if self.num_queries < 1:
-            print("❌ NUM_QUERIES must be at least 1!")
+            print("NUM_QUERIES must be at least 1!")
             return False
         if self.max_concurrent_searches < 1:
-            print("❌ MAX_CONCURRENT_SEARCHES must be at least 1!")
+            print("MAX_CONCURRENT_SEARCHES must be at least 1!")
             return False
         return True
     
     def print_config(self):
         """Print current configuration for debugging."""
-        print(f"🔧 Configuration:")
+        print(f"Configuration:")
         print(f"   • Init Search Model: {self.init_search_model}")
         print(f"   • Query Model: {self.query_model}")
         print(f"   • Search Model: {self.search_model}")

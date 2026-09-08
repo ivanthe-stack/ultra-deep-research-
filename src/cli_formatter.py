@@ -23,7 +23,7 @@ class CLIFormatter:
     
     def print_welcome(self):
         """Print minimal welcome message."""
-        console.print("🔍 ULTRA DEEP RESEARCH", style="bold blue")
+        console.print("ULTRA DEEP RESEARCH", style="bold blue")
     
     def print_config(self, config):
         """Print current configuration."""
@@ -53,22 +53,22 @@ class CLIFormatter:
     def print_stage_start(self, stage_name: str, stage_num: int, total_stages: int):
         """Print the start of a new stage."""
         stage_details = {
-            "🔍 Initial Context Search": "🔍 Initial context search",
-            "🧠 Query Generation": "🧠 Generating diverse queries",
-            "⚡ Search Execution": "⚡ Executing async searches",
-            "📊 Result Aggregation": "📊 Aggregating results",
-            "🎯 Report Generation": "🎯 Generating final report"
+            "Initial Context Search": "Initial context search",
+            "Query Generation": "Generating diverse queries",
+            "Search Execution": "Executing async searches",
+            "Result Aggregation": "Aggregating results",
+            "Report Generation": "Generating final report"
         }
         
-        detail = stage_details.get(stage_name, f"🔄 {stage_name}")
+        detail = stage_details.get(stage_name, f"{stage_name}")
         console.print(f"[{stage_num}/{total_stages}] {detail}")
     
     def print_stage_complete(self, stage_name: str, details: str = ""):
         """Print the completion of a stage."""
         if details:
-            console.print(f"✅ {details}")
+            console.print(f"{details}")
         else:
-            console.print("✅ Done")
+            console.print("Done")
     
     def print_statistics(self, stats: Dict[str, Any], execution_stats: Dict[str, Any] = None):
         """Print clean statistics."""
@@ -96,19 +96,19 @@ class CLIFormatter:
     
     def print_error(self, message: str):
         """Print an error message."""
-        console.print(f"❌ {message}")
+        console.print(f"{message}")
     
     def print_warning(self, message: str):
         """Print a warning message."""
-        console.print(f"⚠️  {message}")
+        console.print(f"{message}")
     
     def print_success(self, message: str):
         """Print a success message."""
-        console.print(f"✅ {message}")
+        console.print(f"{message}")
     
     def print_info(self, message: str):
         """Print an info message."""
-        console.print(f"ℹ️  {message}")
+        console.print(f"{message}")
     
     def print_final_summary(self, topic: str, report_file: str, total_time: float):
         """Print final summary with report location."""
@@ -119,7 +119,7 @@ class CLIFormatter:
             seconds = int(total_time % 60)
             time_str = f"{minutes}m {seconds}s"
         
-        console.print(f"✅ Research complete: {report_file} ({time_str})")
+        console.print(f"Research complete: {report_file} ({time_str})")
     
     def cleanup(self):
         """Clean up progress tracking."""

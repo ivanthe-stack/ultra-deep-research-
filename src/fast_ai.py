@@ -81,11 +81,11 @@ Examples:
                 
                 return filename
             else:
-                console.print(f"⚠️  Failed to generate intelligent filename (Status: {response.status_code})")
+                console.print(f"Failed to generate intelligent filename (Status: {response.status_code})")
                 return self._generate_fallback_filename(topic)
                 
         except Exception as e:
-            console.print(f"⚠️  Exception generating filename: {str(e)}")
+            console.print(f"Exception generating filename: {str(e)}")
             return self._generate_fallback_filename(topic)
     
     def _generate_fallback_filename(self, topic: str) -> str:
@@ -142,7 +142,7 @@ Examples:
                 return []
                 
         except Exception as e:
-            console.print(f"⚠️  Exception extracting insights: {str(e)}")
+            console.print(f"Exception extracting insights: {str(e)}")
             return []
     
     async def generate_summary(self, content: str, max_length: int = 200) -> str:
@@ -181,7 +181,7 @@ Examples:
                 return "Summary generation failed."
                 
         except Exception as e:
-            console.print(f"⚠️  Exception generating summary: {str(e)}")
+            console.print(f"Exception generating summary: {str(e)}")
             return "Summary generation failed."
     
     def close(self):

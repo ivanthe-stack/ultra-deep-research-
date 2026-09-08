@@ -1,15 +1,15 @@
-# ULTRA DEEP RESEARCH 🚀
+# ULTRA DEEP RESEARCH
 
 An army of AI agents that does 100+ different search queries for any topic you want to research, using multiple deep research and AI search APIs, and aggregates an ultra-high-signal report with the best ideas & insights.
 
 ## Features
 
-- 🔍 **Context-Aware Query Generation**: Uses AI to generate diverse, comprehensive search queries
-- ⚡ **Async Search Execution**: Dispatches 100+ concurrent searches via Perplexity API
-- 📊 **Smart Result Aggregation**: Filters, deduplicates, and ranks results for quality
-- 🎯 **AI-Powered Synthesis**: Creates comprehensive reports using advanced reasoning models
-- 🎨 **Rich CLI Interface**: Beautiful progress tracking with emojis and detailed statistics
-- 🔧 **Flexible Configuration**: Customizable models, query counts, and search parameters
+- **Context-Aware Query Generation**: Uses AI to generate diverse, comprehensive search queries
+- **Async Search Execution**: Dispatches 100+ concurrent searches via Perplexity API
+- **Smart Result Aggregation**: Filters, deduplicates, and ranks results for quality
+- **AI-Powered Synthesis**: Creates comprehensive reports using advanced reasoning models
+- **Rich CLI Interface**: Beautiful progress tracking with emojis and detailed statistics
+- **Flexible Configuration**: Customizable models, query counts, and search parameters
 
 ## Quick Start
 
@@ -82,11 +82,11 @@ utra-deep-research/
 
 ## Research Pipeline
 
-1. **🔍 Initial Context Search**: Gathers preliminary context using a broad search query
-2. **🧠 Query Generation**: Creates 100+ diverse search queries based on context
-3. **⚡ Async Search Execution**: Dispatches all queries concurrently via Perplexity API
-4. **📊 Result Aggregation**: Processes, filters, and ranks results for quality
-5. **🎯 Report Generation**: Synthesizes findings into a comprehensive report
+1. **Initial Context Search**: Gathers preliminary context using a broad search query
+2. **Query Generation**: Creates 100+ diverse search queries based on context
+3. **Async Search Execution**: Dispatches all queries concurrently via Perplexity API
+4. **Result Aggregation**: Processes, filters, and ranks results for quality
+5. **Report Generation**: Synthesizes findings into a comprehensive report
 
 ## CLI Options
 
@@ -101,14 +101,14 @@ utra-deep-research/
 The CLI provides rich progress tracking:
 
 ```
-🚀 ULTRA DEEP RESEARCH Starting...
-🔍 [1/5] Initial Context Search... ✅
-🧠 [2/5] Generating 100 Queries... ████████████████████ 100% ✅
-⚡ [3/5] Executing 100 Searches... ████████████████ 75% 🔄
-📊 [4/5] Aggregating Results... ⏳
-🎯 [5/5] Generating Final Report... ⏳
+ULTRA DEEP RESEARCH Starting...
+[1/5] Initial Context Search...
+[2/5] Generating 100 Queries... ████████████████████ 100%
+[3/5] Executing 100 Searches... ████████████████ 75%
+[4/5] Aggregating Results...
+[5/5] Generating Final Report...
 
-📈 Statistics:
+Statistics:
 • Queries Generated: 100
 • Searches Completed: 75/100
 • High-Quality Results: 42
@@ -163,4 +163,4 @@ Contributions are welcome! Please feel free to submit issues and enhancement req
 
 ---
 
-*Built with ❤️ by ULTRA DEEP RESEARCH - An army of AI agents for comprehensive research*
+*Built by ULTRA DEEP RESEARCH - An army of AI agents for comprehensive research*

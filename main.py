@@ -37,7 +37,7 @@ def clean_topic(topic: str) -> str:
 @click.option('--save-steps', is_flag=True, help='Save intermediate steps')
 def research(topic: str, output: str, queries: int, verbose: bool, save_steps: bool):
     """
-    🚀 ULTRA DEEP RESEARCH - Comprehensive AI-powered research
+    ULTRA DEEP RESEARCH - Comprehensive AI-powered research
     
     TOPIC: The research topic you want to investigate
     """
@@ -81,7 +81,7 @@ async def run_research_pipeline(topic: str, output: str, formatter: CLIFormatter
         # Start research without progress tracking
         # Stage 1: Initial Context Search
             formatter.print_stage_start("Initial Context Search", 1, 5)
-            task_1 = formatter.add_stage_task("🔍 Initial Context Search", 1)
+            task_1 = formatter.add_stage_task("Initial Context Search", 1)
             
             try:
                 initial_query = await query_generator.generate_initial_search_query(topic)
@@ -93,7 +93,7 @@ async def run_research_pipeline(topic: str, output: str, formatter: CLIFormatter
                 )
                 
                 context = initial_results[0].content if initial_results else ""
-                formatter.complete_task("🔍 Initial Context Search")
+                formatter.complete_task("Initial Context Search")
                 formatter.print_stage_complete("Initial Context Search", f"Context gathered")
                 
             except Exception as e:
@@ -102,12 +102,12 @@ async def run_research_pipeline(topic: str, output: str, formatter: CLIFormatter
             
             # Stage 2: Query Generation
             formatter.print_stage_start("Query Generation", 2, 5)
-            task_2 = formatter.add_stage_task("🧠 Generating Queries", 1)
+            task_2 = formatter.add_stage_task("Generating Queries", 1)
             
             try:
                 queries = await query_generator.generate_diverse_queries(topic, context)
                 formatter.print_info(f"Generated {len(queries)} diverse search queries")
-                formatter.complete_task("🧠 Generating Queries")
+                formatter.complete_task("Generating Queries")
                 formatter.print_stage_complete("Query Generation", f"{len(queries)} queries created")
                 
                 if save_steps:
@@ -119,7 +119,7 @@ async def run_research_pipeline(topic: str, output: str, formatter: CLIFormatter
             
             # Stage 3: Search Execution
             formatter.print_stage_start("Search Execution", 3, 5)
-            task_3 = formatter.add_stage_task("⚡ Executing Searches", len(queries))
+            task_3 = formatter.add_stage_task("Executing Searches", len(queries))
             
             try:
                 search_results = await search_executor.execute_batch_searches(
@@ -127,7 +127,7 @@ async def run_research_pipeline(topic: str, output: str, formatter: CLIFormatter
                 )
                 
                 search_stats = search_executor.get_stats()
-                formatter.complete_task("⚡ Executing Searches")
+                formatter.complete_task("Executing Searches")
                 formatter.print_stage_complete("Search Execution", 
                     f"{search_stats.completed_searches}/{search_stats.total_queries} completed")
                 
@@ -137,11 +137,11 @@ async def run_research_pipeline(topic: str, output: str, formatter: CLIFormatter
             
             # Stage 4: Result Aggregation
             formatter.print_stage_start("Result Aggregation", 4, 5)
-            task_4 = formatter.add_stage_task("📊 Aggregating Results", 1)
+            task_4 = formatter.add_stage_task("Aggregating Results", 1)
             
             try:
                 aggregated_results, statistics = result_aggregator.aggregate_results(search_results)
-                formatter.complete_task("📊 Aggregating Results")
+                formatter.complete_task("Aggregating Results")
                 formatter.print_stage_complete("Result Aggregation", 
                     f"{len(aggregated_results)} high-quality results")
                 
@@ -151,13 +151,13 @@ async def run_research_pipeline(topic: str, output: str, formatter: CLIFormatter
             
             # Stage 5: Report Generation
             formatter.print_stage_start("Report Generation", 5, 5)
-            task_5 = formatter.add_stage_task("🎯 Generating Report", 1)
+            task_5 = formatter.add_stage_task("Generating Report", 1)
             
             try:
                 final_report = await report_generator.generate_final_report(
                     topic, aggregated_results, statistics
                 )
-                formatter.complete_task("🎯 Generating Report")
+                formatter.complete_task("Generating Report")
                 formatter.print_stage_complete("Report Generation", "Comprehensive report created")
                 
             except Exception as e:
@@ -208,9 +208,9 @@ async def save_queries_to_file(queries: list, topic: str):
             for i, query in enumerate(queries, 1):
                 f.write(f"{i}. {query}\n")
         
-        console.print(f"📄 Queries saved to: {filepath}")
+        console.print(f"Queries saved to: {filepath}")
     except Exception as e:
-        console.print(f"⚠️  Failed to save queries: {str(e)}")
+        console.print(f"Failed to save queries: {str(e)}")
 
 if __name__ == "__main__":
     research()

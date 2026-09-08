@@ -53,11 +53,11 @@ class QueryGenerator:
                 data = response.json()
                 return data["choices"][0]["message"]["content"].strip()
             else:
-                console.print(f"❌ Failed to generate initial search query (Status: {response.status_code})")
+                console.print(f"Failed to generate initial search query (Status: {response.status_code})")
                 return f"Comprehensive overview of {topic}"
                 
         except Exception as e:
-            console.print(f"❌ Exception generating initial search query: {str(e)}")
+            console.print(f"Exception generating initial search query: {str(e)}")
             return f"Comprehensive overview of {topic}"
     
     async def generate_diverse_queries(self, topic: str, context: str = "") -> List[str]:
@@ -137,20 +137,20 @@ Keep each query under 100 characters.
                 
                 # Ensure we have the right number of queries
                 if len(queries) < config.num_queries:
-                    console.print(f"⚠️  Generated {len(queries)} queries, expected {config.num_queries}")
+                    console.print(f"Generated {len(queries)} queries, expected {config.num_queries}")
                 elif len(queries) > config.num_queries:
                     queries = queries[:config.num_queries]
                 
-                console.print(f"✅ Generated {len(queries)} diverse search queries")
+                console.print(f"Generated {len(queries)} diverse search queries")
                 return queries
                 
             else:
-                console.print(f"❌ Failed to generate queries (Status: {response.status_code})")
+                console.print(f"Failed to generate queries (Status: {response.status_code})")
                 return self._generate_fallback_queries(topic)
                 
         except Exception as e:
-            console.print(f"❌ Exception generating queries: {str(e)}")
-            console.print("🔄 Using fallback query generation...")
+            console.print(f"Exception generating queries: {str(e)}")
+            console.print("Using fallback query generation...")
             return self._generate_fallback_queries(topic)
     
     def _generate_fallback_queries(self, topic: str) -> List[str]:

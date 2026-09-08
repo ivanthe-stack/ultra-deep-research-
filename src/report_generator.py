@@ -31,7 +31,7 @@ class ReportGenerator:
     
     async def generate_final_report(self, topic: str, results: List[SearchResult], statistics: Dict[str, Any]) -> str:
         """Generate a comprehensive final report synthesizing all research results."""
-        console.print("🎯 Generating final comprehensive report...")
+        console.print("Generating final comprehensive report...")
         
         try:
             # Prepare the content for synthesis
@@ -102,14 +102,14 @@ Generate a comprehensive, insightful report that synthesizes all this informatio
                 # Add metadata header
                 final_report = self._add_report_metadata(topic, report, statistics)
                 
-                console.print("✅ Final report generated successfully")
+                console.print("Final report generated successfully")
                 return final_report
             else:
-                console.print(f"❌ Failed to generate report (Status: {response.status_code})")
+                console.print(f"Failed to generate report (Status: {response.status_code})")
                 return self._generate_fallback_report(topic, results, statistics)
                 
         except Exception as e:
-            console.print(f"❌ Exception generating report: {str(e)}")
+            console.print(f"Exception generating report: {str(e)}")
             return self._generate_fallback_report(topic, results, statistics)
     
     def _prepare_research_summary(self, results: List[SearchResult], statistics: Dict[str, Any]) -> str:
@@ -220,7 +220,7 @@ Generate a comprehensive, insightful report that synthesizes all this informatio
             with open(md_filepath, 'w', encoding='utf-8') as f:
                 f.write(report)
             
-            console.print(f"📄 MD report saved to: {md_filepath}")
+            console.print(f"MD report saved to: {md_filepath}")
             
             # Save PDF file
             await self._save_pdf_report(report, pdf_filepath)
@@ -228,7 +228,7 @@ Generate a comprehensive, insightful report that synthesizes all this informatio
             return md_filepath
             
         except Exception as e:
-            console.print(f"❌ Failed to save report: {str(e)}")
+            console.print(f"Failed to save report: {str(e)}")
             return ""
     
     async def _save_pdf_report(self, report: str, pdf_filepath: str):
@@ -299,10 +299,10 @@ Generate a comprehensive, insightful report that synthesizes all this informatio
             
             # Convert to PDF
             HTML(string=full_html).write_pdf(pdf_filepath)
-            console.print(f"📄 PDF report saved to: {pdf_filepath}")
+            console.print(f"PDF report saved to: {pdf_filepath}")
             
         except Exception as e:
-            console.print(f"❌ Failed to save PDF report: {str(e)}")
+            console.print(f"Failed to save PDF report: {str(e)}")
             # Don't raise exception - MD file should still be saved even if PDF fails
     
     def close(self):

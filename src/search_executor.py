@@ -70,7 +70,7 @@ class SearchExecutor:
                     json=request_data
                 )
             except asyncio.TimeoutError:
-                console.print(f"    ❌ Connection timeout")
+                console.print(f"    Connection timeout")
                 self.stats.failed_searches += 1
                 return SearchResult(
                     query=query,
@@ -80,7 +80,7 @@ class SearchExecutor:
                     relevance_score=0.0
                 )
             except Exception as e:
-                console.print(f"    ❌ Error: {str(e)[:30]}...")
+                console.print(f"    Error: {str(e)[:30]}...")
                 self.stats.failed_searches += 1
                 return SearchResult(
                     query=query,
@@ -96,7 +96,7 @@ class SearchExecutor:
                 
                 # Show result with character count
                 if search_num is not None:
-                    console.print(f"    ✅ {len(content)} characters")
+                    console.print(f"    {len(content)} characters")
                 
                 # Update stats
                 self.stats.completed_searches += 1
@@ -110,9 +110,9 @@ class SearchExecutor:
                 )
             else:
                 if search_num is not None:
-                    console.print(f"    ❌ Failed: HTTP {response.status_code}")
+                    console.print(f"    Failed: HTTP {response.status_code}")
                 else:
-                    console.print(f"❌ Search failed: HTTP {response.status_code}")
+                    console.print(f"Search failed: HTTP {response.status_code}")
                 
                 self.stats.failed_searches += 1
                 
@@ -126,9 +126,9 @@ class SearchExecutor:
                 
         except Exception as e:
             if search_num is not None:
-                console.print(f"    ❌ Failed: {str(e)[:30]}...")
+                console.print(f"    Failed: {str(e)[:30]}...")
             else:
-                console.print(f"❌ Search failed: {str(e)}")
+                console.print(f"Search failed: {str(e)}")
             
             self.stats.failed_searches += 1
             
@@ -166,7 +166,7 @@ class SearchExecutor:
             if isinstance(result, SearchResult):
                 valid_results.append(result)
             elif isinstance(result, Exception):
-                console.print(f"❌ Search exception: {str(result)}")
+                console.print(f"Search exception: {str(result)}")
                 self.stats.failed_searches += 1
         
         self.stats.end_timing()
